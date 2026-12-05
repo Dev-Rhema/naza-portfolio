@@ -33,7 +33,7 @@ export function Loader({ onComplete, onReveal, quick }) {
                   srcSet={angel}
                   sizes="(min-width: 768px) 48rem, 131vw"
                   alt=""
-                  className="pointer-events-none absolute bottom-0 left-1/2 h-174.75 w-131 max-w-none -translate-x-1/2 translate-y-[12%] opacity-0 select-none md:h-256 md:w-192 statue"
+                  className="pointer-events-none absolute bottom-0 left-1/2 h-174.75 w-131 max-w-none -translate-x-1/2 translate-y-[12%] opacity-0 select-none md:h-256 md:w-192 md:translate-y-[20%] statue"
                 />
 
                 <Reveal
