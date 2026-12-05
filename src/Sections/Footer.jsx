@@ -84,7 +84,7 @@ export function Footer() {
   };
 
   return (
-    <footer ref={footer} onPointerUp={(e) => e.pointerType !== "mouse" && active.current && pick(null)} className="relative h-234.5 overflow-hidden px-6 pt-8 md:h-190.75 2xl:h-228 md:px-20 md:pt-[2.53125rem]">
+    <footer ref={footer} onPointerUp={(e) => e.pointerType !== "mouse" && active.current && pick(null)} className="relative h-234.5 overflow-hidden px-6 pt-9 md:h-190.75 2xl:h-228 md:px-20 md:pt-[2.53125rem]">
       <div className="absolute top-42 left-1/2 -ml-160.5 hidden w-321.75 items-end gap-4 select-none md:flex 2xl:origin-top 2xl:scale-125">
         {windows.map(({ src, name }, i) => (
           <div key={name} data-fade={fades[Math.abs(i - 3)]} onPointerEnter={(e) => hover(e, name)} onPointerLeave={(e) => hover(e, null)} onPointerUp={(e) => tap(e, name)} className={`relative ${src === cross ? "w-53.25" : "w-40.75"}`}>
@@ -142,21 +142,21 @@ export function Footer() {
 
       <div className="relative">
         <h2 className="font-helvetica text-[2rem] font-normal leading-[1.1] tracking-[-0.04em] text-white 2xl:text-[2.5rem]">
-          <Wipe delay={0.07} className="relative w-fit">
+          <Wipe delay={0.07} className="relative mx-auto w-fit md:mx-0">
             <span>Let us make something</span>
           </Wipe>
-          <Wipe delay={0.13} className="relative w-fit">
+          <Wipe delay={0.13} className="relative mx-auto w-fit md:mx-0">
             <span>that outlives us</span>
           </Wipe>
         </h2>
-        <div className="mt-[1.44375rem] flex items-center gap-4 md:mt-5.75">
-          <Wipe delay={0.22} className="relative rounded-full">
+        <div className="mt-[1.44375rem] flex items-center justify-center gap-4 md:mt-5.75 md:justify-start">
+          <Wipe delay={0.22} className="relative order-1 rounded-full md:order-none">
             <Button href="#contact">Book a Call</Button>
           </Wipe>
           {socials
             .filter((social) => social.icon)
-            .map((social) => (
-              <Wipe key={social.name} delay={0.28} className="relative rounded-full">
+            .map((social, i) => (
+              <Wipe key={social.name} delay={0.28} className={`relative rounded-full ${i ? "order-2 md:order-none" : ""}`}>
                 <a
                   href={social.href}
                   target="_blank"
@@ -172,7 +172,7 @@ export function Footer() {
             ))}
         </div>
 
-        <div className="mt-[2.425rem] flex font-helvetica leading-none tracking-[-0.04em] md:absolute md:top-[-0.28125rem] md:right-0 md:mt-0">
+        <div className="mx-auto mt-[2.425rem] flex w-63.25 justify-between font-helvetica leading-none tracking-[-0.04em] md:absolute md:top-[-0.28125rem] md:right-0 md:mx-0 md:mt-0 md:w-auto md:justify-start">
           <div className="w-34 2xl:w-42.5">
             <Wipe delay={0.07} className="relative w-fit">
               <p className="text-[0.875rem] font-normal text-[#4f4f4f] md:text-[1rem] 2xl:text-[1.25rem]">Works</p>
@@ -192,13 +192,13 @@ export function Footer() {
             </ul>
           </div>
           <div className="md:w-22 2xl:w-27.5">
-            <Wipe delay={0.17} className="relative w-fit">
+            <Wipe delay={0.17} className="relative ml-auto w-fit md:ml-0">
               <p className="text-[0.875rem] font-normal text-[#4f4f4f] md:text-[1rem] 2xl:text-[1.25rem]">Me</p>
             </Wipe>
             <ul className="mt-[1.1375rem] flex flex-col gap-4.25 text-[1rem] font-medium text-white md:mt-5 md:text-[1.125rem] 2xl:text-[1.40625rem]">
               {me.map((item) => (
                 <li key={item.name}>
-                  <Wipe delay={0.17} className="relative w-fit">
+                  <Wipe delay={0.17} className="relative ml-auto w-fit md:ml-0">
                     <a href={item.href} onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")}>
                       <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">{item.name}</span>
                     </a>
@@ -210,10 +210,10 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="absolute inset-x-6 bottom-9 flex flex-col gap-y-3 font-helvetica text-[0.875rem] leading-none tracking-[-0.04em] md:inset-x-20 md:bottom-[2.71875rem] md:flex-row md:items-end md:justify-between md:gap-0 md:text-[1rem] 2xl:text-[1.25rem]">
-        <div className="flex gap-6 md:gap-0">
+      <div className="absolute inset-x-6 bottom-9 flex flex-col items-center gap-y-3 font-helvetica text-[0.875rem] leading-none tracking-[-0.04em] md:inset-x-20 md:bottom-[2.71875rem] md:flex-row md:items-end md:justify-between md:gap-0 md:text-[1rem] 2xl:text-[1.25rem]">
+        <div className="flex gap-6.5 md:gap-0">
           <Credit label="Built by" name="Rhema" />
-          <Credit label="3D art by" name="Kewve" className="md:ml-[2.34375rem]" />
+          <Credit label="3D art by" name="Kewve" className="w-[4.3125rem] md:ml-[2.34375rem] md:w-auto" />
         </div>
         <div className="flex gap-6 md:contents">
           <Credit label="Illustrations by" name="Rhema, Omolade" className="w-20.25 whitespace-nowrap md:mr-auto md:ml-[2.09375rem] md:w-auto" />
