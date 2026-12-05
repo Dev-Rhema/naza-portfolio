@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import statue from "./assets/images/loaderStatue.webp";
 import { columnCount, createLoaderTimeline } from "./animations";
 
 gsap.registerPlugin(useGSAP);
@@ -19,22 +18,26 @@ export function Loader({ onComplete, onReveal, quick }) {
 
   useGSAP(() => {
     const timeline = createLoaderTimeline(root.current, { onComplete, onReveal });
-    if (quick) timeline.seek("columns");
+    if (quick) return timeline.seek("columns");
+    let stop;
+    let stopped = false;
+    import("./angel").then(({ createAngel }) => {
+      if (!stopped) stop = createAngel(root.current.querySelector(".angel"), gsap.utils.toArray(".slice", root.current));
+    });
+    return () => {
+      stopped = true;
+      stop?.();
+    };
   });
 
   return (
     <div ref={root} role="status" aria-label="Loading" className="fixed inset-0 z-50 flex overflow-hidden">
+      {!quick && <canvas className="pointer-events-none absolute top-0 left-0 z-1 h-screen w-full opacity-0 angel" />}
       {Array.from({ length: columnCount() }, (_, i) => (
-        <div key={i} aria-hidden={i > 0} className="relative h-full flex-1 overflow-hidden slice">
-          <div className="absolute top-0 left-0 h-screen w-[400%] md:w-[1200%] bg-[#030303] slice-inner">
+        <div key={i} aria-hidden={i > 0} className="relative h-full flex-1 overflow-hidden bg-[#030303] slice">
+          <div className="absolute top-0 left-0 z-2 h-screen w-[400%] md:w-[1200%] slice-inner">
             {!quick && (
               <>
-                <img
-                  src={statue}
-                  alt=""
-                  className="pointer-events-none absolute -bottom-1 left-1/2 h-174.75 w-160 max-w-none md:h-256 md:w-234.5 -translate-x-1/2 opacity-0 select-none statue"
-                />
-
                 <Reveal
                   id="quem"
                   className="top-1/2 -mt-51 inset-x-0 text-center font-kalnia text-[3.5rem] leading-[1.2] font-medium text-white font-stretch-100% md:top-21.5 md:mt-0 md:right-auto md:left-20 md:text-left md:text-[6rem] md:h-29.25 2xl:h-[9.140625rem] 2xl:text-[7.5rem]"
@@ -76,7 +79,7 @@ export function Loader({ onComplete, onReveal, quick }) {
               </>
             )}
           </div>
-          <div className="absolute top-0 left-0 h-screen w-full origin-bottom bg-[#e85626] will-change-transform decor" />
+          <div className="absolute top-0 left-0 z-3 h-screen w-full origin-bottom bg-[#e85626] will-change-transform decor" />
         </div>
       ))}
     </div>

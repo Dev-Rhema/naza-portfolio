@@ -38,7 +38,6 @@ export function createLoaderTimeline(scope, { onComplete, onReveal } = {}) {
 
   return gsap
     .timeline({ onComplete })
-    .set(q(".statue"), { opacity: 1 }, 0)
     .from(q(".fade"), { opacity: 0, duration: 1, ease: "loaderFade" }, 0)
     .to(q(".count"), { textContent: 100, duration: 2.39, ease: "none", snap: { textContent: 1 } }, 0)
     .from(q(".quem"), { yPercent: 106.77, ...text }, 0)
