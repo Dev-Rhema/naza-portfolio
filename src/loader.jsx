@@ -31,9 +31,9 @@ export function Loader({ onComplete, onReveal, quick }) {
               <>
                 <img
                   srcSet={angel}
-                  sizes="(min-width: 768px) 56.4375rem, 30.5625rem"
+                  sizes="(min-width: 120rem) 51.75rem, (min-width: 768px) 45rem, 30.5625rem"
                   alt=""
-                  className="pointer-events-none absolute bottom-0 left-1/2 h-163 w-122.25 max-w-none -translate-x-1/2 translate-y-[10.9%] opacity-0 select-none md:h-301 md:w-225.75 md:translate-y-[15.66%] statue"
+                  className="pointer-events-none absolute bottom-0 left-1/2 h-163 w-122.25 max-w-none -translate-x-1/2 translate-y-[10.9%] opacity-0 select-none md:h-240 md:w-180 md:translate-y-[15.66%] 2xl:h-276 2xl:w-207 statue"
                 />
 
                 <div className="absolute top-[0.8rem] left-6 font-kalnia text-[3rem] leading-[1.2] font-medium text-white font-stretch-100% md:top-auto md:bottom-[3.85625rem] md:left-20 md:text-[5rem] 2xl:text-[6.25rem]">
