@@ -26,7 +26,7 @@ export function Loader({ onComplete, onReveal, quick }) {
     <div ref={root} role="status" aria-label="Loading" className="fixed inset-0 z-50 flex overflow-hidden">
       {Array.from({ length: columnCount() }, (_, i) => (
         <div key={i} aria-hidden={i > 0} className="relative h-full flex-1 overflow-hidden bg-[#030303] slice">
-          <div className="absolute top-0 left-0 h-screen w-[400%] md:w-[1200%] slice-inner">
+          <div className="absolute top-0 left-0 h-svh w-[400%] md:w-[1200%] slice-inner">
             {!quick && (
               <>
                 <img
@@ -64,7 +64,7 @@ export function Loader({ onComplete, onReveal, quick }) {
               </>
             )}
           </div>
-          <div className="absolute top-0 left-0 h-screen w-full origin-bottom bg-[#e85626] will-change-transform decor" />
+          <div className="absolute top-0 left-0 h-svh w-full origin-bottom bg-[#e85626] will-change-transform decor" />
         </div>
       ))}
     </div>
