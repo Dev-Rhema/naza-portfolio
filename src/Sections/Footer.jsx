@@ -145,7 +145,7 @@ export function Footer() {
           ) : (
             <>
               <span className="size-3 rounded-full bg-linear-to-b from-[#232323] to-[#181818] shadow-[inset_0_0.125rem_0.1875rem_#ffffff2e,inset_0_0_0.125rem_#ffffff18]" />
-              <p className="pt-px text-[0.75rem] tracking-[-0.04em] text-white 2xl:text-[0.9375rem]">Its quiet here</p>
+              <p className="pt-px text-[0.75rem] tracking-[-0.04em] text-white 2xl:text-[0.9375rem]">It’s quiet here</p>
             </>
           )}
         </div>
