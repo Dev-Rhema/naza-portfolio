@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,8 +15,8 @@ import saint6 from "../assets/images/footerImgs/saint6.png?format=webp&lossless=
 import body from "../assets/images/footerImgs/body.svg";
 import head from "../assets/images/footerImgs/head.svg";
 import bookCover from "../assets/images/footerImgs/bookCover.jpg?w=80&format=webp";
-import musicCover from "../assets/images/footerImgs/musicCover.jpg?w=80&format=webp";
 import { works, me, socials } from "../data";
+import { getSong } from "../listeningTo";
 
 const windows = [
   { src: saint1, name: "Saint Andrew" },
@@ -47,6 +47,11 @@ const Credit = ({ label, name, right = false, className = "" }) => (
 
 export function Footer() {
   const active = useRef(null);
+  const [song, setSong] = useState(null);
+
+  useEffect(() => {
+    getSong().then(setSong);
+  }, []);
   const footer = useRef(null);
   const { contextSafe } = useGSAP(() => {
     const reveal = createWipe(gsap.utils.toArray(".wipe", footer.current))
@@ -69,6 +74,7 @@ export function Footer() {
   });
 
   const pick = (key) => {
+    if (key === "music") getSong().then(setSong);
     active.current = key;
     show(key);
   };
@@ -124,12 +130,24 @@ export function Footer() {
           onPointerUp={(e) => tap(e, "book")}
           className="pointer-events-auto absolute top-[27.7%] left-[36.3%] h-[22.6%] w-[18.4%]"
         />
-        <div data-show="music" className="invisible absolute bottom-[110.3%] left-[69.8%] flex w-max -translate-x-1/2 translate-y-1.5 items-center gap-2.5 rounded-xl border border-[#2a2a2a] bg-[#0f0f0f] py-2 pr-2.5 pl-2 font-helvetica leading-none whitespace-nowrap opacity-0 card">
-          <img src={musicCover} alt="" className="size-10 rounded-lg" />
-          <div>
-            <p className="text-[0.875rem] text-white 2xl:text-[1.09375rem]">Fork In The Road</p>
-            <p className="mt-2 text-[0.75rem] text-[#7d7d7d] 2xl:text-[0.9375rem]">NOISEMAKER</p>
-          </div>
+        <div
+          data-show="music"
+          className={`invisible absolute bottom-[110.3%] left-[69.8%] flex w-max -translate-x-1/2 translate-y-1.5 items-center border border-[#2a2a2a] bg-[#0f0f0f] font-helvetica leading-none whitespace-nowrap opacity-0 card ${song ? "gap-2.5 rounded-xl py-2 pr-2.5 pl-2" : "h-6.5 gap-1 rounded-full pr-[0.3125rem] pl-1"}`}
+        >
+          {song ? (
+            <>
+              <img src={song.cover} alt="" className="size-10 rounded-lg object-cover" />
+              <div>
+                <p className="max-w-56 truncate text-[0.875rem] text-white 2xl:text-[1.09375rem]">{song.title}</p>
+                <p className="mt-2 max-w-56 truncate text-[0.75rem] text-[#7d7d7d] 2xl:text-[0.9375rem]">{song.artist}</p>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="size-3 rounded-full bg-linear-to-b from-[#232323] to-[#181818] shadow-[inset_0_0.125rem_0.1875rem_#ffffff2e,inset_0_0_0.125rem_#ffffff18]" />
+              <p className="pt-px text-[0.75rem] tracking-[-0.04em] text-white 2xl:text-[0.9375rem]">Its quiet here</p>
+            </>
+          )}
         </div>
         <div data-show="book" className="invisible absolute right-[45.3%] bottom-[69.5%] flex w-max translate-y-1.5 items-center gap-2.5 rounded-xl border border-[#2a2a2a] bg-[#0f0f0f] py-2 pr-2.5 pl-2 font-helvetica leading-none whitespace-nowrap opacity-0 card">
           <img src={bookCover} alt="" className="size-10 rounded-lg" />
