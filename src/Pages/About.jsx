@@ -40,14 +40,6 @@ const wide = "left-[-9.79167rem] w-[21.58333rem] md:-left-58.75 md:w-129.5";
 
 const megaphone = "left-[-3.33333rem] w-60.5 md:-left-20 md:w-90.75";
 
-const timings = [
-  { head: 0, role: 0, lines: "0.01,0.04,0.09" },
-  { head: 0.04, role: 0.04, lines: "0.09,0" },
-  { head: 0.09, role: 0.14, lines: "0.14,0.13" },
-  { head: 0.14, role: 0.18, lines: "0.21,0.25" },
-  { head: 0.19, role: 0.18, lines: "0.34,0.35" },
-];
-
 export const About = ({ loaded }) => {
   const hero = useRef(null);
   const designer = useRef(null);
@@ -367,7 +359,7 @@ export const About = ({ loaded }) => {
             <ol className="flex flex-col gap-5.25 md:flex-1 md:gap-[1.40625rem] md:pt-8.5">
               {experiences.map((experience, i) => (
                 <li key={experience.name}>
-                  <Wipe delay={timings[i].head} className="relative">
+                  <Wipe delay={i * 0.05} className="relative">
                     <div className="flex h-8 w-full items-center font-helvetica tracking-[-0.04em] md:h-10">
                       <img
                         src={experience.icon}
@@ -389,13 +381,13 @@ export const About = ({ loaded }) => {
                       <span className="-my-px w-0.75 flex-1 bg-[#1f1f1f] md:w-1" />
                       <span className="size-4.5 shrink-0 rounded-full bg-[#1f1f1f] md:size-6 shadow-dot" />
                     </div>
-                    <Wipe delay={timings[i].role} className="relative w-fit">
+                    <Wipe delay={i * 0.05} className="relative w-fit">
                       <p className="text-[1rem] font-normal leading-[1.2] md:text-[1.25rem] 2xl:text-[1.5625rem]">
                         {experience.role}
                       </p>
                     </Wipe>
                     <p
-                      data-delays={timings[i].lines}
+                      data-delays={i * 0.08}
                       className="mt-1.5 pr-5 text-[0.875rem] font-normal leading-[1.2] md:mt-[1.7125rem] md:pr-0 md:w-127 md:text-[1rem] experience-copy 2xl:text-[1.25rem]"
                     >
                       {experience.description}
