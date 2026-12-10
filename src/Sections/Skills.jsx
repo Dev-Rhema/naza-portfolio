@@ -22,15 +22,16 @@ import taoWebm from "../assets/videos/swords/tao.webm";
 import taoPoster from "../assets/videos/swords/tao.webp";
 
 const swords = [
-  { name: "Vidaio", mov: vidaioMov, webm: vidaioWebm, poster: vidaioPoster, angle: 50 },
+  { name: "Tao", mov: taoMov, webm: taoWebm, poster: taoPoster, angle: 50 },
   { name: "Attention", mov: attentionMov, webm: attentionWebm, poster: attentionPoster, angle: 25 },
-  { name: "Tao", mov: taoMov, webm: taoWebm, poster: taoPoster, angle: 0 },
-  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: -25 },
+  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 0 },
+  { name: "Vidaio", mov: vidaioMov, webm: vidaioWebm, poster: vidaioPoster, angle: -25 },
   { name: "Hippus", mov: hippusMov, webm: hippusWebm, poster: hippusPoster, angle: -50 },
 ];
 
 export function Skills() {
   const section = useRef(null);
+  const fanArea = useRef(null);
 
   useGSAP(
     () => {
@@ -38,7 +39,8 @@ export function Skills() {
       const fan = gsap.fromTo(".sword", { rotation: 0, transformOrigin: "69% 100%" }, { rotation: (i) => swords[i].angle, duration: 1.2, ease: "power3.out", paused: true });
       const videos = gsap.utils.toArray("video", section.current);
       videos.forEach((video) => video.requestVideoFrameCallback(() => gsap.set(video.previousElementSibling, { autoAlpha: 0 })));
-      ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => (wipe.play(), fan.play()) });
+      ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => wipe.play() });
+      ScrollTrigger.create({ trigger: fanArea.current, start: "bottom bottom", once: true, onEnter: () => fan.play() });
       ScrollTrigger.create({ trigger: section.current, start: "top 200%", end: "bottom -100%", onToggle: ({ isActive }) => videos.forEach((video) => (isActive ? video.play().catch(() => {}) : video.pause())) });
     },
     { scope: section },
@@ -74,9 +76,9 @@ export function Skills() {
         </Wipe>
       </h2>
 
-      <div className="relative mt-12 h-54 overflow-y-clip md:mt-16 md:h-138">
+      <div ref={fanArea} className="relative mt-12 h-54 overflow-y-clip md:mt-16 md:h-138">
         {swords.map(({ name, mov, webm, poster }) => (
-          <div key={name} className="absolute -bottom-5 left-1/2 -ml-[5.8975rem] h-59 w-[7.99rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
+          <div key={name} className="absolute -bottom-5 left-1/2 -ml-[5.6475rem] h-59 w-[7.99rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
             <img src={poster} alt="" className="absolute inset-0 size-full" />
             <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
               <source src={mov} type='video/quicktime; codecs="hvc1"' />
