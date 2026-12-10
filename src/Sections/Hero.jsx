@@ -8,7 +8,7 @@ import nft from "../assets/images/HeaderImgs/nft.webp?w=440;866&format=webp&loss
 import tao from "../assets/images/HeaderImgs/tao.png?format=webp&lossless=true";
 import footium from "../assets/images/HeaderImgs/footium.png?format=webp&lossless=true";
 import vidaio from "../assets/images/HeaderImgs/vidaio.png?format=webp&lossless=true";
-import { createHeroScroll, createWipe } from "../animations";
+import { createHeroScroll, createWipe, underline } from "../animations";
 import Navbar from "../Navbar";
 import Button from "../Button";
 import Wipe from "../Wipe";
@@ -86,21 +86,21 @@ export function Hero({ loaded }) {
         <Wipe delay={0.37} className="relative -mt-px w-fit">
           <span>
             guided my works at{" "}
-            <a href="/works/taostats">
+            <a href="/works/taostats" onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")} className="text-white">
               <img src={tao} alt="" className="mr-1 ml-[0.21875rem] inline size-6 align-[-0.1875rem]" />
-              <span className="text-white">taostats,</span>
+              <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">taostats</span>,
             </a>{" "}
-            <a href="/works/footium">
+            <a href="/works/footium" onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")} className="text-white">
               <img src={footium} alt="" className="mr-1 ml-[0.21875rem] inline size-6 align-[-0.1875rem]" />
-              <span className="text-white">Footium,</span>
+              <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">Footium</span>,
             </a>
           </span>
         </Wipe>
         <Wipe delay={0.42} className="relative mt-0.5 w-fit">
           <span>
-            <a href="/works/vidaio">
+            <a href="/works/vidaio" onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")} className="text-white">
               <img src={vidaio} alt="" className="mr-1 inline size-6 align-[-0.1875rem]" />
-              <span className="text-white">Vidaio</span>
+              <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">Vidaio</span>
             </a> , and others
           </span>
         </Wipe>
@@ -113,21 +113,21 @@ export function Hero({ loaded }) {
         <Wipe delay={0.37} className="relative w-fit">
           <span>
             This has guided my works at{" "}
-            <a href="/works/taostats">
+            <a href="/works/taostats" onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")} className="text-white">
               <img src={tao} alt="" className="mr-1 ml-[0.21875rem] -my-1 inline size-6 align-[-0.1875rem]" />
-              <span className="text-white">taostats,</span>
+              <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">taostats</span>,
             </a>
           </span>
         </Wipe>
         <Wipe delay={0.42} className="relative w-fit">
           <span>
-            <a href="/works/footium">
+            <a href="/works/footium" onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")} className="text-white">
               <img src={footium} alt="" className="mr-1 -my-1 inline size-6 align-[-0.1875rem]" />
-              <span className="text-white">Footium,</span>
+              <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">Footium</span>,
             </a>{" "}
-            <a href="/works/vidaio">
+            <a href="/works/vidaio" onMouseEnter={(e) => underline(e, "100%")} onMouseLeave={(e) => underline(e, "0%")} className="text-white">
               <img src={vidaio} alt="" className="mr-1 -my-1 inline size-6 align-[-0.1875rem]" />
-              <span className="text-white">Vidaio</span>
+              <span className="bg-[linear-gradient(white,white)] bg-size-[var(--line)_0.0625rem] bg-position-[0_calc(100%-0.125em)] bg-no-repeat [--line:0%] underline-line">Vidaio</span>
             </a> , and others
           </span>
         </Wipe>
