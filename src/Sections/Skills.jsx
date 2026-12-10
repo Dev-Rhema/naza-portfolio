@@ -30,9 +30,10 @@ export function Skills() {
     () => {
       const wipe = createWipe(gsap.utils.toArray(".wipe", section.current)).pause();
       const fan = gsap.fromTo(".sword", { rotation: 0, transformOrigin: "72% 100%" }, { rotation: (i) => swords[i].angle, duration: 1.2, ease: "power3.out", paused: true });
-      const videos = gsap.utils.toArray(".sword", section.current);
+      const videos = gsap.utils.toArray("video", section.current);
+      videos.forEach((video) => video.requestVideoFrameCallback(() => gsap.set(video.previousElementSibling, { autoAlpha: 0 })));
       ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => (wipe.play(), fan.play()) });
-      ScrollTrigger.create({ trigger: section.current, start: "top bottom", end: "bottom top", onToggle: ({ isActive }) => videos.forEach((video) => (isActive ? video.play().catch(() => {}) : video.pause())) });
+      ScrollTrigger.create({ trigger: section.current, start: "top 200%", end: "bottom -100%", onToggle: ({ isActive }) => videos.forEach((video) => (isActive ? video.play().catch(() => {}) : video.pause())) });
     },
     { scope: section },
   );
@@ -69,10 +70,13 @@ export function Skills() {
 
       <div className="relative mt-12 h-54 overflow-y-clip md:mt-16 md:h-138">
         {swords.map(({ name, mov, webm, poster }, i) => (
-          <video key={i} poster={poster} muted loop playsInline preload="none" aria-label={name} className="absolute -bottom-5 left-1/2 -ml-[5.8975rem] h-59 w-[7.67rem] max-w-none md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-78 sword">
-            <source src={mov} type='video/quicktime; codecs="hvc1"' />
-            <source src={webm} type="video/webm" />
-          </video>
+          <div key={i} className="absolute -bottom-5 left-1/2 -ml-[5.8975rem] h-59 w-[7.67rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-78 sword">
+            <img src={poster} alt="" className="absolute inset-0 size-full" />
+            <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
+              <source src={mov} type='video/quicktime; codecs="hvc1"' />
+              <source src={webm} type="video/webm" />
+            </video>
+          </div>
         ))}
       </div>
     </section>
