@@ -21,6 +21,7 @@ export function About() {
 
   useGSAP(
     () => {
+      gsap.to(".spin", { rotation: 360, duration: 8, ease: "none", repeat: -1 });
       const wipe = createWipe(gsap.utils.toArray(".wipe", section.current)).pause();
       ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => wipe.play() });
     },
@@ -33,7 +34,7 @@ export function About() {
 
       <Wipe className="relative w-fit">
         <p className="flex items-center gap-1.75 font-helvetica text-[0.875rem] font-medium md:gap-2 md:text-[1rem] leading-none tracking-[-0.04em] text-white 2xl:text-[1.25rem]">
-          <img src={sectionIcon} alt="" className="size-4 md:size-4.5" />
+          <img src={sectionIcon} alt="" className="size-4 md:size-4.5 spin" />
           <span className="pt-0.5">ABOUT ME</span>
         </p>
       </Wipe>

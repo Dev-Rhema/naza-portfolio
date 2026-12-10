@@ -55,6 +55,7 @@ export const About = ({ loaded }) => {
 
   useGSAP(() => {
     createSmoother();
+    gsap.to(".spin", { rotation: 360, duration: 8, ease: "none", repeat: -1 });
   });
 
   useGSAP(
@@ -276,7 +277,7 @@ export const About = ({ loaded }) => {
           >
             <Wipe className="relative w-fit">
               <p className="flex items-center gap-1.75 font-helvetica text-[0.875rem] font-medium leading-none tracking-[-0.04em] text-white md:gap-2 md:text-[1rem] 2xl:text-[1.25rem]">
-                <img src={sectionIcon} alt="" className="size-4 md:size-4.5" />
+                <img src={sectionIcon} alt="" className="size-4 md:size-4.5 spin" />
                 <span className="pt-0.5">THE DESIGNER</span>
               </p>
             </Wipe>
@@ -334,7 +335,7 @@ export const About = ({ loaded }) => {
                   <img
                     src={sectionIcon}
                     alt=""
-                    className="size-4 md:size-4.5 2xl:size-6.75"
+                    className="size-4 md:size-4.5 2xl:size-6.75 spin"
                   />
                   <span className="pt-0.5">MY EXPERIENCE</span>
                 </p>

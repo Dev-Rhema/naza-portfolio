@@ -35,6 +35,7 @@ export function Skills() {
 
   useGSAP(
     () => {
+      gsap.to(".spin", { rotation: 360, duration: 8, ease: "none", repeat: -1 });
       const wipe = createWipe(gsap.utils.toArray(".wipe", section.current)).pause();
       const fan = gsap.fromTo(".sword", { rotation: 0, transformOrigin: "69% 100%" }, { rotation: (i) => swords[i].angle, duration: 1.2, ease: "power3.out", paused: true });
       const videos = gsap.utils.toArray("video", section.current);
@@ -50,7 +51,7 @@ export function Skills() {
     <section ref={section} className="px-6 py-10 md:px-20 md:py-22">
       <Wipe className="relative mx-auto w-fit">
         <p className="flex items-center gap-1.75 font-helvetica text-[0.875rem] font-medium leading-none tracking-[-0.04em] text-white md:gap-2.25 md:tracking-[-0.05em] md:text-[1rem] 2xl:text-[1.25rem]">
-          <img src={sectionIcon} alt="" className="size-4 md:size-5.5" />
+          <img src={sectionIcon} alt="" className="size-4 md:size-5.5 spin" />
           <span className="pt-0.5 md:pt-[0.1875rem]">WORKING WITH INCREDIBLE COMPANIES</span>
         </p>
       </Wipe>
@@ -77,9 +78,9 @@ export function Skills() {
       </h2>
 
       <div className="relative mt-12 md:mt-16">
-        <div ref={fanArea} className="relative h-54 overflow-y-clip md:h-138">
+        <div ref={fanArea} className="relative -mx-6 h-[16.2rem] overflow-clip md:mx-0 md:h-138 md:overflow-y-clip">
           {swords.map(({ name, mov, webm, poster }) => (
-            <div key={name} onMouseEnter={(e) => gsap.to(e.currentTarget, { filter: "brightness(1)", duration: 0.4 })} onMouseLeave={(e) => gsap.to(e.currentTarget, { filter: "brightness(0.6)", duration: 0.4 })} className="pointer-events-none absolute -bottom-5 left-1/2 -ml-[5.6475rem] h-59 w-[7.99rem] brightness-60 md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
+            <div key={name} onMouseEnter={(e) => gsap.to(e.currentTarget, { filter: "brightness(1)", duration: 0.4 })} onMouseLeave={(e) => gsap.to(e.currentTarget, { filter: "brightness(0.6)", duration: 0.4 })} className="pointer-events-none absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] brightness-60 md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
               <img src={poster} alt="" className="absolute inset-0 size-full" />
               <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
                 <source src={mov} type='video/quicktime; codecs="hvc1"' />
@@ -89,7 +90,7 @@ export function Skills() {
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute bottom-0 left-1/2 h-20 w-108 -translate-x-1/2 translate-y-1/2 bg-[radial-gradient(closest-side,#080808_35%,transparent)] md:h-50 md:w-275" />
+        <div className="pointer-events-none absolute bottom-0 left-1/2 h-24 w-130 -translate-x-1/2 translate-y-1/2 bg-[radial-gradient(closest-side,#080808_35%,transparent)] md:h-50 md:w-275" />
       </div>
     </section>
   );
