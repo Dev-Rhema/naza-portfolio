@@ -86,16 +86,22 @@ export function Hero({ loaded }) {
         <Wipe delay={0.37} className="relative -mt-px w-fit">
           <span>
             guided my works at{" "}
-            <img src={tao} alt="" className="mr-1 ml-[0.21875rem] inline size-6 align-[-0.1875rem]" />
-            <span className="text-white">taostats,</span>{" "}
-            <img src={footium} alt="" className="mr-1 ml-[0.21875rem] inline size-6 align-[-0.1875rem]" />
-            <span className="text-white">Footium,</span>
+            <a href="/works/taostats">
+              <img src={tao} alt="" className="mr-1 ml-[0.21875rem] inline size-6 align-[-0.1875rem]" />
+              <span className="text-white">taostats,</span>
+            </a>{" "}
+            <a href="/works/footium">
+              <img src={footium} alt="" className="mr-1 ml-[0.21875rem] inline size-6 align-[-0.1875rem]" />
+              <span className="text-white">Footium,</span>
+            </a>
           </span>
         </Wipe>
         <Wipe delay={0.42} className="relative mt-0.5 w-fit">
           <span>
-            <img src={vidaio} alt="" className="mr-1 inline size-6 align-[-0.1875rem]" />
-            <span className="text-white">Vidaio</span> , and others
+            <a href="/works/vidaio">
+              <img src={vidaio} alt="" className="mr-1 inline size-6 align-[-0.1875rem]" />
+              <span className="text-white">Vidaio</span>
+            </a> , and others
           </span>
         </Wipe>
       </div>
@@ -107,16 +113,22 @@ export function Hero({ loaded }) {
         <Wipe delay={0.37} className="relative w-fit">
           <span>
             This has guided my works at{" "}
-            <img src={tao} alt="" className="mr-1 ml-[0.21875rem] -my-1 inline size-6 align-[-0.1875rem]" />
-            <span className="text-white">taostats,</span>
+            <a href="/works/taostats">
+              <img src={tao} alt="" className="mr-1 ml-[0.21875rem] -my-1 inline size-6 align-[-0.1875rem]" />
+              <span className="text-white">taostats,</span>
+            </a>
           </span>
         </Wipe>
         <Wipe delay={0.42} className="relative w-fit">
           <span>
-            <img src={footium} alt="" className="mr-1 -my-1 inline size-6 align-[-0.1875rem]" />
-            <span className="text-white">Footium,</span>{" "}
-            <img src={vidaio} alt="" className="mr-1 -my-1 inline size-6 align-[-0.1875rem]" />
-            <span className="text-white">Vidaio</span> , and others
+            <a href="/works/footium">
+              <img src={footium} alt="" className="mr-1 -my-1 inline size-6 align-[-0.1875rem]" />
+              <span className="text-white">Footium,</span>
+            </a>{" "}
+            <a href="/works/vidaio">
+              <img src={vidaio} alt="" className="mr-1 -my-1 inline size-6 align-[-0.1875rem]" />
+              <span className="text-white">Vidaio</span>
+            </a> , and others
           </span>
         </Wipe>
       </div>

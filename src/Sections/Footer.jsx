@@ -230,11 +230,11 @@ export function Footer() {
 
       <div className="absolute inset-x-6 bottom-9 flex flex-col items-center gap-y-3 font-helvetica text-[0.875rem] leading-none tracking-[-0.04em] md:inset-x-20 md:bottom-[2.71875rem] md:flex-row md:items-end md:justify-between md:gap-0 md:text-[1rem] 2xl:text-[1.25rem]">
         <div className="flex gap-6.5 md:gap-0">
-          <Credit label="Built by" name="Rhema" />
-          <Credit label="3D art by" name="Kewve" className="w-[4.3125rem] md:ml-[2.34375rem] md:w-auto" />
+          <Credit label="Built by" name={<a href="https://x.com/dev_rhema" target="_blank" rel="noreferrer">Rhema</a>} />
+          <Credit label="3D art by" name={<a href="https://x.com/the_underscor3" target="_blank" rel="noreferrer">Kewve</a>} className="w-[4.3125rem] md:ml-[2.34375rem] md:w-auto" />
         </div>
         <div className="flex gap-6 md:contents">
-          <Credit label="Illustrations by" name="Rhema, Omolade" className="w-20.25 whitespace-nowrap md:mr-auto md:ml-[2.09375rem] md:w-auto" />
+          <Credit label="Illustrations by" name={<><a href="https://x.com/dev_rhema" target="_blank" rel="noreferrer">Rhema</a>, <a href="https://x.com/justladey" target="_blank" rel="noreferrer">Omolade</a></>} className="w-20.25 whitespace-nowrap md:mr-auto md:ml-[2.09375rem] md:w-auto" />
           <Credit label="Stained Glass Illustrations From" name="Stained Glass Inc" right className="text-right" />
         </div>
       </div>
