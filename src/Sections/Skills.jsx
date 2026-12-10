@@ -14,11 +14,17 @@ import footiumPoster from "../assets/videos/swords/footium.webp";
 import vidaioMov from "../assets/videos/swords/vidaio.mov";
 import vidaioWebm from "../assets/videos/swords/vidaio.webm";
 import vidaioPoster from "../assets/videos/swords/vidaio.webp";
+import attentionMov from "../assets/videos/swords/attention.mov";
+import attentionWebm from "../assets/videos/swords/attention.webm";
+import attentionPoster from "../assets/videos/swords/attention.webp";
+import taoMov from "../assets/videos/swords/tao.mov";
+import taoWebm from "../assets/videos/swords/tao.webm";
+import taoPoster from "../assets/videos/swords/tao.webp";
 
 const swords = [
   { name: "Vidaio", mov: vidaioMov, webm: vidaioWebm, poster: vidaioPoster, angle: 50 },
-  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 25 },
-  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 0 },
+  { name: "Attention", mov: attentionMov, webm: attentionWebm, poster: attentionPoster, angle: 25 },
+  { name: "Tao", mov: taoMov, webm: taoWebm, poster: taoPoster, angle: 0 },
   { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: -25 },
   { name: "Hippus", mov: hippusMov, webm: hippusWebm, poster: hippusPoster, angle: -50 },
 ];
@@ -29,7 +35,7 @@ export function Skills() {
   useGSAP(
     () => {
       const wipe = createWipe(gsap.utils.toArray(".wipe", section.current)).pause();
-      const fan = gsap.fromTo(".sword", { rotation: 0, transformOrigin: "72% 100%" }, { rotation: (i) => swords[i].angle, duration: 1.2, ease: "power3.out", paused: true });
+      const fan = gsap.fromTo(".sword", { rotation: 0, transformOrigin: "69% 100%" }, { rotation: (i) => swords[i].angle, duration: 1.2, ease: "power3.out", paused: true });
       const videos = gsap.utils.toArray("video", section.current);
       videos.forEach((video) => video.requestVideoFrameCallback(() => gsap.set(video.previousElementSibling, { autoAlpha: 0 })));
       ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => (wipe.play(), fan.play()) });
@@ -69,8 +75,8 @@ export function Skills() {
       </h2>
 
       <div className="relative mt-12 h-54 overflow-y-clip md:mt-16 md:h-138">
-        {swords.map(({ name, mov, webm, poster }, i) => (
-          <div key={i} className="absolute -bottom-5 left-1/2 -ml-[5.8975rem] h-59 w-[7.67rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-78 sword">
+        {swords.map(({ name, mov, webm, poster }) => (
+          <div key={name} className="absolute -bottom-5 left-1/2 -ml-[5.8975rem] h-59 w-[7.99rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
             <img src={poster} alt="" className="absolute inset-0 size-full" />
             <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
               <source src={mov} type='video/quicktime; codecs="hvc1"' />
