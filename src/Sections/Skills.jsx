@@ -5,6 +5,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Wipe from "../Wipe";
 import { createWipe } from "../animations";
 import sectionIcon from "../assets/images/sectionIcon.svg";
+import hippusMov from "../assets/videos/swords/hippus.mov";
+import hippusWebm from "../assets/videos/swords/hippus.webm";
+import hippusPoster from "../assets/videos/swords/hippus.webp";
+import footiumMov from "../assets/videos/swords/footium.mov";
+import footiumWebm from "../assets/videos/swords/footium.webm";
+import footiumPoster from "../assets/videos/swords/footium.webp";
+import vidaioMov from "../assets/videos/swords/vidaio.mov";
+import vidaioWebm from "../assets/videos/swords/vidaio.webm";
+import vidaioPoster from "../assets/videos/swords/vidaio.webp";
+
+const swords = [
+  { name: "Hippus", mov: hippusMov, webm: hippusWebm, poster: hippusPoster, angle: -18 },
+  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 0 },
+  { name: "Vidaio", mov: vidaioMov, webm: vidaioWebm, poster: vidaioPoster, angle: 18 },
+];
 
 export function Skills() {
   const section = useRef(null);
@@ -12,7 +27,10 @@ export function Skills() {
   useGSAP(
     () => {
       const wipe = createWipe(gsap.utils.toArray(".wipe", section.current)).pause();
-      ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => wipe.play() });
+      const fan = gsap.fromTo(".sword", { rotation: 0, transformOrigin: "72% 100%" }, { rotation: (i) => swords[i].angle, duration: 1.2, ease: "power3.out", paused: true });
+      const videos = gsap.utils.toArray(".sword", section.current);
+      ScrollTrigger.create({ trigger: section.current, start: innerWidth < 768 ? "top 95%" : "top 80%", once: true, onEnter: () => (wipe.play(), fan.play()) });
+      ScrollTrigger.create({ trigger: section.current, start: "top bottom", end: "bottom top", onToggle: ({ isActive }) => videos.forEach((video) => (isActive ? video.play().catch(() => {}) : video.pause())) });
     },
     { scope: section },
   );
@@ -46,6 +64,15 @@ export function Skills() {
           <span>companies</span>
         </Wipe>
       </h2>
+
+      <div className="relative mt-12 h-92 overflow-y-clip md:mt-16 md:h-138">
+        {swords.map(({ name, mov, webm, poster }) => (
+          <video key={name} poster={poster} muted loop playsInline preload="none" aria-label={name} className="absolute -bottom-8 left-1/2 -ml-[9.36rem] h-100 w-52 max-w-none md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-78 sword">
+            <source src={mov} type='video/quicktime; codecs="hvc1"' />
+            <source src={webm} type="video/webm" />
+          </video>
+        ))}
+      </div>
     </section>
   );
 }
