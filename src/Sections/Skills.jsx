@@ -16,11 +16,11 @@ import vidaioWebm from "../assets/videos/swords/vidaio.webm";
 import vidaioPoster from "../assets/videos/swords/vidaio.webp";
 
 const swords = [
-  { name: "Hippus", mov: hippusMov, webm: hippusWebm, poster: hippusPoster, angle: -50 },
-  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: -25 },
-  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 0 },
-  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 25 },
   { name: "Vidaio", mov: vidaioMov, webm: vidaioWebm, poster: vidaioPoster, angle: 50 },
+  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 25 },
+  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: 0 },
+  { name: "Footium", mov: footiumMov, webm: footiumWebm, poster: footiumPoster, angle: -25 },
+  { name: "Hippus", mov: hippusMov, webm: hippusWebm, poster: hippusPoster, angle: -50 },
 ];
 
 export function Skills() {
