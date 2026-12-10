@@ -67,9 +67,9 @@ export function Skills() {
         </Wipe>
       </h2>
 
-      <div className="relative mt-12 h-92 overflow-y-clip md:mt-16 md:h-138">
+      <div className="relative mt-12 h-54 overflow-y-clip md:mt-16 md:h-138">
         {swords.map(({ name, mov, webm, poster }, i) => (
-          <video key={i} poster={poster} muted loop playsInline preload="none" aria-label={name} className="absolute -bottom-8 left-1/2 -ml-[9.36rem] h-100 w-52 max-w-none md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-78 sword">
+          <video key={i} poster={poster} muted loop playsInline preload="none" aria-label={name} className="absolute -bottom-5 left-1/2 -ml-[5.8975rem] h-59 w-[7.67rem] max-w-none md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-78 sword">
             <source src={mov} type='video/quicktime; codecs="hvc1"' />
             <source src={webm} type="video/webm" />
           </video>
