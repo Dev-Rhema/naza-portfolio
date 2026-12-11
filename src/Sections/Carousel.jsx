@@ -50,7 +50,7 @@ function Strip({ dragRef }) {
   useFrame((state, delta) => {
     const dt = Math.min(delta, 1 / 30);
     const scroll = ScrollSmoother.get()?.scrollTop() ?? scrollY;
-    target.current += (scroll - (last.current ?? scroll)) * 0.0015 + (dragRef.current * state.viewport.width) / state.size.width;
+    target.current += dt * -0.25 + (scroll - (last.current ?? scroll)) * 0.0015 + (dragRef.current * state.viewport.width) / state.size.width;
     last.current = scroll;
     dragRef.current = 0;
     velocity.current += ((target.current - offset.current) * 90 - velocity.current * 11) * dt;
