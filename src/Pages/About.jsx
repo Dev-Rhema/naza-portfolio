@@ -10,6 +10,7 @@ import { createSmoother, createWipe, wipeLines } from "../animations";
 import Wipe from "../Wipe";
 import RippleDistortion from "../RippleDistortion";
 import { Footer } from "../Sections/Footer";
+import { Carousel } from "../Sections/Carousel";
 import sectionIcon from "../assets/images/sectionIcon.svg";
 import heroSketch from "../assets/images/aboutPageImgs/aboutHeroSketch.webp";
 import photo from "../assets/images/aboutPageImgs/fineBoyNaza.jpg";
@@ -397,6 +398,8 @@ export const About = ({ loaded }) => {
               ))}
             </ol>
           </section>
+
+          <Carousel />
 
           <Footer />
         </div>
