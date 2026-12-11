@@ -80,13 +80,12 @@ export function Skills() {
       <div className="relative mt-12 md:mt-16">
         <div ref={fanArea} className="relative -mx-6 h-[16.2rem] overflow-clip md:mx-0 md:h-138 md:overflow-y-clip">
           {swords.map(({ name, mov, webm, poster }) => (
-            <div key={name} onMouseEnter={(e) => gsap.to(e.currentTarget, { filter: "brightness(1)", duration: 0.4 })} onMouseLeave={(e) => gsap.to(e.currentTarget, { filter: "brightness(0.6)", duration: 0.4 })} className="pointer-events-none absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] brightness-60 md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
+            <div key={name} className="absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
               <img src={poster} alt="" className="absolute inset-0 size-full" />
               <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
                 <source src={mov} type='video/quicktime; codecs="hvc1"' />
                 <source src={webm} type="video/webm" />
               </video>
-              <div className="pointer-events-auto absolute inset-y-0 right-[8%] left-[55%]" />
             </div>
           ))}
         </div>
