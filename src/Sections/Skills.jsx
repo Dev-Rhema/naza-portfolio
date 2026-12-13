@@ -78,9 +78,35 @@ export function Skills() {
       </h2>
 
       <div className="relative mt-12 md:mt-16">
-        <div ref={fanArea} className="relative -mx-6 h-[16.2rem] overflow-clip md:mx-0 md:h-138 md:overflow-y-clip">
-          {swords.map(({ name, mov, webm, poster }) => (
-            <div key={name} className="absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword">
+        <div
+          ref={fanArea}
+          className="relative -mx-6 h-[16.2rem] overflow-visible md:mx-0 md:h-138"
+          style={{ clipPath: "inset(-48px 0 0)" }}
+        >
+          {swords.map(({ name, mov, webm, poster, angle }) => (
+            <div
+              key={name}
+              className="absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword"
+              onMouseEnter={(event) => {
+                const radians = (angle * Math.PI) / 180;
+                gsap.to(event.currentTarget, {
+                  x: Math.sin(radians) * 48,
+                  y: -Math.cos(radians) * 48,
+                  duration: 0.65,
+                  ease: "wipe",
+                  overwrite: "auto",
+                });
+              }}
+              onMouseLeave={(event) =>
+                gsap.to(event.currentTarget, {
+                  x: 0,
+                  y: 0,
+                  duration: 0.65,
+                  ease: "wipe",
+                  overwrite: "auto",
+                })
+              }
+            >
               <img src={poster} alt="" className="absolute inset-0 size-full" />
               <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
                 <source src={mov} type='video/quicktime; codecs="hvc1"' />
