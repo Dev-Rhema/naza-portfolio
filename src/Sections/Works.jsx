@@ -16,42 +16,15 @@ const covers = Object.values(caseStudies)
   .map((study) => study.cover.img.src);
 
 const arc = (Math.PI * 4) / 15;
-const tileHeight = 2 * 2.4 * Math.sin(arc / 2) * 0.78;
+const tileHeight = 2 * 2.4 * Math.sin(arc / 2);
 
 const tiles = Array.from({ length: 12 }, (_, i) => {
   const radius = 5 - i / 11;
-  const positions = [];
-  const uvs = [];
-  const indices = [];
-  for (let s = 0; s <= 24; s++) {
-    const theta = -arc / 2 + arc * (s / 24);
-    positions.push(
-      Math.sin(theta) * radius,
-      tileHeight / 2,
-      Math.cos(theta) * radius,
-      Math.sin(theta) * radius,
-      -tileHeight / 2,
-      Math.cos(theta) * radius,
-    );
-    uvs.push(s / 24, 1, s / 24, 0);
-    if (s < 24)
-      indices.push(
-        s * 2,
-        s * 2 + 1,
-        s * 2 + 2,
-        s * 2 + 1,
-        s * 2 + 3,
-        s * 2 + 2,
-      );
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3),
-  );
-  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(indices);
-  return { geometry, y: 4.8 - i * 0.875, rotation: (i * Math.PI) / 3 };
+  return {
+    geometry: new THREE.PlaneGeometry(2 * radius * Math.sin(arc / 2), tileHeight).translate(0, 0, radius * Math.cos(arc / 2)),
+    y: 4.8 - i * 0.875,
+    rotation: (i * Math.PI) / 3,
+  };
 });
 
 const vertexShader = `
