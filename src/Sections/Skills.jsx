@@ -29,21 +29,9 @@ const swords = [
   { name: "Hippus", mov: hippusMov, webm: hippusWebm, poster: hippusPoster, angle: -50 },
 ];
 
-const animateSword = (element, angle, lifted) => {
-  const radians = (angle * Math.PI) / 180;
-  gsap.to(element, {
-    x: lifted ? Math.sin(radians) * 48 : 0,
-    y: lifted ? -Math.cos(radians) * 48 : 0,
-    duration: 0.65,
-    ease: "wipe",
-    overwrite: "auto",
-  });
-};
-
 export function Skills() {
   const section = useRef(null);
   const fanArea = useRef(null);
-  const activeTouchSword = useRef(null);
 
   useGSAP(
     () => {
@@ -89,44 +77,21 @@ export function Skills() {
         </Wipe>
       </h2>
 
-      <div className="relative mt-12 md:mt-16">
-        <div
-          ref={fanArea}
-          className="relative -mx-6 h-[16.2rem] overflow-visible md:mx-0 md:h-138"
-          style={{ clipPath: "inset(-48px 0 0)" }}
-        >
-          {swords.map(({ name, mov, webm, poster, angle }) => (
+      <div className="relative mt-8">
+        <div ref={fanArea} className="relative -mx-6 h-[17.2rem] overflow-clip md:mx-0 md:h-146 md:overflow-y-clip">
+          {swords.map(({ name, mov, webm, poster }) => (
             <div
               key={name}
-              className="absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword"
-              onMouseEnter={(event) => {
-                if (!window.matchMedia("(hover: none)").matches) animateSword(event.currentTarget, angle, true);
-              }}
-              onMouseLeave={(event) => {
-                if (!window.matchMedia("(hover: none)").matches) animateSword(event.currentTarget, angle, false);
-              }}
-              onClick={(event) => {
-                if (!window.matchMedia("(hover: none)").matches) return;
-
-                const sword = event.currentTarget;
-                if (activeTouchSword.current?.element === sword) {
-                  activeTouchSword.current = null;
-                  animateSword(sword, angle, false);
-                  return;
-                }
-
-                if (activeTouchSword.current) {
-                  animateSword(activeTouchSword.current.element, activeTouchSword.current.angle, false);
-                }
-                activeTouchSword.current = { element: sword, angle };
-                animateSword(sword, angle, true);
-              }}
+              onMouseEnter={(e) => gsap.to(e.currentTarget.children, { yPercent: -5, duration: 0.6, ease: "power3.out", overwrite: true })}
+              onMouseLeave={(e) => gsap.to(e.currentTarget.children, { yPercent: 0, duration: 0.6, ease: "power3.out", overwrite: true })}
+              className="pointer-events-none absolute -bottom-6 left-1/2 -ml-[6.777rem] h-[17.7rem] w-[9.588rem] md:-bottom-12 md:-ml-[14.04rem] md:h-150 md:w-[20.3125rem] sword"
             >
               <img src={poster} alt="" className="absolute inset-0 size-full" />
               <video muted loop playsInline preload="none" aria-label={name} className="relative size-full">
                 <source src={mov} type='video/quicktime; codecs="hvc1"' />
                 <source src={webm} type="video/webm" />
               </video>
+              <div className="pointer-events-auto absolute inset-y-0 right-[8%] left-[55%]" />
             </div>
           ))}
         </div>

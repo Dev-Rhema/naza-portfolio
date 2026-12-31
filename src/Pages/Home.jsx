@@ -5,6 +5,7 @@ import { createSmoother } from "../animations";
 import { Hero } from "../Sections/Hero";
 import { About } from "../Sections/About";
 import { Skills } from "../Sections/Skills";
+import { Works } from "../Sections/Works";
 import { Footer } from "../Sections/Footer";
 
 export const Home = ({ loaded }) => {
@@ -21,6 +22,7 @@ export const Home = ({ loaded }) => {
           <Hero loaded={loaded} />
           <About />
           <Skills />
+          <Works />
           <Footer />
         </div>
       </div>
