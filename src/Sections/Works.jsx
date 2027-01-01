@@ -15,13 +15,11 @@ const covers = Object.values(caseStudies)
   .filter((study) => study.cover)
   .map((study) => study.cover.img.src);
 
-const arc = (Math.PI * 4) / 15;
-const tileHeight = 2 * 2.4 * Math.sin(arc / 2);
-
+const arc = Math.PI / 5;
 const tiles = Array.from({ length: 12 }, (_, i) => {
   const radius = 5 - i / 11;
   return {
-    geometry: new THREE.PlaneGeometry(2 * radius * Math.sin(arc / 2), tileHeight).translate(0, 0, radius * Math.cos(arc / 2)),
+    geometry: new THREE.CylinderGeometry(radius, radius, (radius * arc * 960) / 1232, 32, 1, true, -arc / 2, arc),
     y: 4.8 - i * 0.875,
     rotation: (i * Math.PI) / 3,
   };
@@ -109,8 +107,8 @@ function Spiral() {
           </mesh>
         ))}
       </group>
-      <mesh position-y={1}>
-        <planeGeometry args={[5.96, 10.6]} />
+      <mesh position-y={-9}>
+        <planeGeometry args={[23.84, 42.4]} />
         <shaderMaterial
           vertexShader={vertexShader}
           fragmentShader={columnFragmentShader}
