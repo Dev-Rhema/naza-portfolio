@@ -2,7 +2,6 @@ import { Suspense, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import Wipe from "../Wipe";
@@ -20,7 +19,7 @@ const tiles = Array.from({ length: 12 }, (_, i) => {
   const radius = 5 - i / 11;
   return {
     geometry: new THREE.CylinderGeometry(radius, radius, (radius * arc * 960) / 1232, 32, 1, true, -arc / 2, arc),
-    y: 4.8 - i * 0.875,
+    y: 3.85 - i * 0.7,
     rotation: (i * Math.PI) / 3,
   };
 });
@@ -69,15 +68,9 @@ function Spiral() {
   const camera = useThree((state) => state.camera);
   const height = useThree((state) => state.size.height * state.viewport.dpr);
   const spiral = useRef(null);
-  const last = useRef(null);
-  const spin = useRef(0);
 
-  useFrame((state) => {
-    const scroll = ScrollSmoother.get()?.scrollTop() ?? scrollY;
-    spin.current =
-      spin.current * 0.9 + (scroll - (last.current ?? scroll)) * 0.0006;
-    last.current = scroll;
-    spiral.current.rotation.y += 0.0005 + spin.current;
+  useFrame((state, delta) => {
+    spiral.current.rotation.y += delta * 0.4;
     spiral.current.rotation.x +=
       (state.pointer.y * -0.1 - spiral.current.rotation.x) * 0.075;
     spiral.current.rotation.z +=
@@ -107,8 +100,8 @@ function Spiral() {
           </mesh>
         ))}
       </group>
-      <mesh position-y={-9}>
-        <planeGeometry args={[23.84, 42.4]} />
+      <mesh position-y={-7}>
+        <planeGeometry args={[20.26, 36.04]} />
         <shaderMaterial
           vertexShader={vertexShader}
           fragmentShader={columnFragmentShader}
