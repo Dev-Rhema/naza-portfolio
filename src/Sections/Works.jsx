@@ -18,6 +18,8 @@ const studies = Object.entries(caseStudies)
     cover: study.cover.img.src,
     video: (study.recordingVideo ?? study.video)?.src,
     banner: study.banner.img.src,
+    logo: study.logo,
+    label: study.label ?? study.name,
   }));
 
 const arc = Math.PI / 5;
@@ -33,13 +35,10 @@ const tiles = Array.from({ length: 12 }, (_, i) => {
 
 const vertexShader = `
   varying vec2 vUv;
-  varying vec3 vWorldPosition;
 
   void main() {
     vUv = uv;
-    vec4 worldPosition = modelMatrix * vec4(position, 1.0);
-    vWorldPosition = worldPosition.xyz;
-    gl_Position = projectionMatrix * viewMatrix * worldPosition;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
@@ -47,10 +46,9 @@ const fragmentShader = `
   uniform sampler2D uMap;
   uniform sampler2D uMedia;
   uniform sampler2D uCorner;
-  uniform vec3 uCameraPosition;
   uniform float uHeight;
+  uniform float uDark;
   varying vec2 vUv;
-  varying vec3 vWorldPosition;
 
   void main() {
     float aspect = 1232.0 / 960.0;
@@ -71,8 +69,7 @@ const fragmentShader = `
     color *= mix(0.45, 1.0, smoothstep(0.0, 0.06, box));
     color = mix(texture2D(uMedia, uv).rgb, color, smoothstep(-0.002, 0.002, box));
 
-    float depth = mix(0.48, 1.0, 1.0 - smoothstep(10.0, 16.0, distance(vWorldPosition, uCameraPosition)));
-    color = mix(vec3(dot(color, vec3(0.299, 0.587, 0.114)) * 0.9), color, depth) * depth;
+    color *= 1.0 - 0.4 * uDark;
     float fade = smoothstep(0.0, 0.15, gl_FragCoord.y / uHeight) * smoothstep(1.0, 0.85, gl_FragCoord.y / uHeight);
     gl_FragColor = vec4(mix(vec3(0.031), color, fade), 1.0);
   }
@@ -89,27 +86,24 @@ const columnFragmentShader = `
   }
 `;
 
-function Spiral({ media, hovered, onHover, badgeRef }) {
+function Spiral({ media, hovered, onHover }) {
   const covers = useLoader(THREE.TextureLoader, studies.map((study) => study.cover));
   const cornerTexture = useLoader(THREE.TextureLoader, corner);
   const columnTexture = useLoader(THREE.TextureLoader, column);
-  const camera = useThree((state) => state.camera);
   const height = useThree((state) => state.size.height * state.viewport.dpr);
   const spiral = useRef(null);
-  const meshes = useRef([]);
+  const [speed] = useState({ value: 1 });
+  const [dark] = useState(() => tiles.map(() => ({ value: 0 })));
+
+  useGSAP(() => {
+    gsap.to(speed, { value: hovered === null ? 1 : 0, duration: 0.6, ease: "power2.out" });
+    dark.forEach((uniform, i) => gsap.to(uniform, { value: i === hovered ? 1 : 0, duration: 0.4, ease: "power2.out" }));
+  }, [hovered]);
 
   useFrame((state, delta) => {
-    spiral.current.rotation.y += delta * 0.12;
-    spiral.current.rotation.x +=
-      (state.pointer.y * -0.1 - spiral.current.rotation.x) * 0.075;
-    spiral.current.rotation.z +=
-      (state.pointer.x * 0.05 - spiral.current.rotation.z) * 0.075;
-      state.events.update();
-    if (hovered !== null) {
-      const center = meshes.current[hovered].localToWorld(new THREE.Vector3(0, 0, tiles[hovered].radius)).project(camera);
-      gsap.set(badgeRef.current, { x: ((center.x + 1) / 2) * state.size.width, y: ((1 - center.y) / 2) * state.size.height });
-    }
-});
+    spiral.current.rotation.y += delta * 0.12 * speed.value;
+    state.events.update();
+  });
 
   return (
     <>
@@ -117,7 +111,6 @@ function Spiral({ media, hovered, onHover, badgeRef }) {
         {tiles.map(({ geometry, y, rotation }, i) => (
           <mesh
             key={i}
-            ref={(mesh) => (meshes.current[i] = mesh)}
             geometry={geometry}
             position-y={y}
             rotation-y={rotation}
@@ -140,8 +133,8 @@ function Spiral({ media, hovered, onHover, badgeRef }) {
                 uMap: { value: covers[i % studies.length] },
                 uMedia: { value: media[i % studies.length] },
                 uCorner: { value: cornerTexture },
-                uCameraPosition: { value: camera.position },
                 uHeight: { value: height },
+                uDark: dark[i],
               }}
             />
           </mesh>
@@ -166,7 +159,6 @@ function Spiral({ media, hovered, onHover, badgeRef }) {
 
 export function Works() {
   const section = useRef(null);
-  const badge = useRef(null);
   const [hovered, setHovered] = useState(null);
   const [media] = useState(() =>
     studies.map(({ video, banner }) =>
@@ -175,12 +167,13 @@ export function Works() {
   );
 
   useGSAP(() => {
-    gsap.to(badge.current, { scale: hovered === null ? 0 : 1, duration: 0.5, ease: "power3.out" });
-  }, [hovered]);
+    const shown = hovered === null ? -1 : hovered % studies.length;
+    gsap.to(".label", { autoAlpha: (i) => (i === shown ? 1 : 0), y: (i) => (i === shown ? 0 : 16), duration: 0.4, ease: "power2.out" });
+  }, { dependencies: [hovered], scope: section });
 
   useGSAP(
     () => {
-      gsap.set(badge.current, { xPercent: -50, yPercent: -50, scale: 0 });
+      gsap.set(".label", { autoAlpha: 0, y: 16 });
       gsap.to(".spin", {
         rotation: 360,
         duration: 8,
@@ -224,18 +217,20 @@ export function Works() {
           camera={{ fov: 45, position: [0, 0, innerWidth < 768 ? 15 : 12] }}
         >
           <Suspense fallback={null}>
-            <Spiral media={media} hovered={hovered} onHover={setHovered} badgeRef={badge} />
+            <Spiral media={media} hovered={hovered} onHover={setHovered} />
           </Suspense>
         </Canvas>
-        <svg ref={badge} viewBox="0 0 100 100" className="pointer-events-none absolute top-0 left-0 hidden size-16 md:block md:size-28">
-          <path id="badge" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" className="fill-none" />
-          <circle cx="50" cy="50" r="50" className="fill-[#d75f3a]" />
-          <text className="fill-white text-[0.625rem] font-medium">
-            <textPath href="#badge" textLength="230" lengthAdjust="spacing">
-              READ CASESTUDY · READ CASESTUDY ·
-            </textPath>
-          </text>
-        </svg>
+        {studies.map(({ href, logo, label }) => (
+          <p key={href} className="label pointer-events-none invisible absolute bottom-26 left-1/2 hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-white/7 bg-[#0d0d0d] p-1.75 pr-2.5 shadow-lg shadow-black/60 md:flex">
+            <span className="flex size-11.5 items-center justify-center rounded-full bg-[#e85626] shadow-button">
+              <img src={logo} alt="" className="size-5 object-contain" />
+            </span>
+            <span className="whitespace-nowrap pt-1.25 font-helvetica text-[1.3125rem] leading-none tracking-[-0.03em] text-white">{label}</span>
+            <svg viewBox="0 0 24 24" className="ml-2 size-6 rounded-full bg-[#6d6d6d] p-1.5 stroke-white stroke-3 fill-none">
+              <path d="M4 12h16M13 5l7 7-7 7" />
+            </svg>
+          </p>
+        ))}
       </a>
     </section>
   );

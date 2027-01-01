@@ -38,6 +38,11 @@ import ebukaOverviewR from "./assets/images/CaseStudyImages/ebuka/overviewR.png?
 import ebukaBanner from "./assets/images/CaseStudyImages/ebuka/ebukaBanner.png?w=1280;1920;2560&format=avif;jpg&as=picture";
 import ebukaVideo from "./assets/images/CaseStudyImages/ebuka/ebuka.mp4";
 import ebukaPoster from "./assets/images/CaseStudyImages/ebuka/ebukaPoster.jpg?w=1680&format=webp";
+import footiumLogo from "./assets/images/worksLogos/footium.svg";
+import taoLogo from "./assets/images/worksLogos/tao.svg";
+import vidaioLogo from "./assets/images/worksLogos/vidaio.svg";
+import attentionLogo from "./assets/images/worksLogos/attention.svg";
+import ebukaLogo from "./assets/images/worksLogos/ebuka.svg";
 import ebukaImpact from "./assets/images/CaseStudyImages/ebuka/impact.png?w=1280;1920;2560&format=avif;jpg&as=picture";
 
 export const works = [
@@ -116,6 +121,7 @@ const bold = "font-medium tracking-[-0.02em] text-white";
 export const caseStudies = {
   footium: {
     name: "Footium",
+    logo: footiumLogo,
     tagline: "The future of football management games",
     title: (
       <>
@@ -161,6 +167,7 @@ export const caseStudies = {
     name: "Taostats",
     tagline: "Bringing the potential of opensource intelligence to everyone",
     cover: taostatsCover,
+    logo: taoLogo,
     title: (
       <>
         Bringing the power of opensource intelligence
@@ -207,6 +214,7 @@ export const caseStudies = {
     name: "Vidaio",
     tagline: "Designing the future of video processing powered by Bittensor",
     cover: vidaioCover,
+    logo: vidaioLogo,
     title: (
       <>
         Designing for the future of video processing
@@ -247,6 +255,7 @@ export const caseStudies = {
     name: "Attention Factory",
     tagline: "Designing for the future of AI education in Nigeria",
     cover: attentionFactoryCover,
+    logo: attentionLogo,
     title: (
       <>
         Designing the next university
@@ -284,6 +293,8 @@ export const caseStudies = {
     name: "Ebuka Chidube",
     tagline: "Creating an online presence for a digital marketer par excellence",
     cover: ebukaCover,
+    logo: ebukaLogo,
+    label: "Ebuka’s Portfolio",
     title: "Building a portfolio for a digital marketer aimed at conversion while showing off skillset",
     banner: ebukaBanner,
     bannerPosition: "object-[70%_50%]",
