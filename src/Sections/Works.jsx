@@ -47,7 +47,7 @@ const fragmentShader = `
   uniform sampler2D uMedia;
   uniform sampler2D uCorner;
   uniform float uHeight;
-  uniform float uDark;
+  uniform float uZoom;
   varying vec2 vUv;
 
   void main() {
@@ -62,14 +62,13 @@ const fragmentShader = `
     vec2 size = vec2(0.4375 * aspect, 0.4375 * aspect * 566.0 / 1120.0);
     vec2 q = abs(p) - size + 0.02;
     float box = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.02;
-    vec2 uv = p / size * 0.5 + 0.5;
+    vec2 uv = p / size * 0.5 / uZoom + 0.5;
     vec2 media = max(vec2(textureSize(uMedia, 0)), 1.0);
     float scale = (media.x / media.y) / (size.x / size.y);
     uv = scale > 1.0 ? vec2(0.5 + (uv.x - 0.5) / scale, uv.y) : vec2(uv.x, 0.5 + (uv.y - 0.5) * scale);
     color *= mix(0.45, 1.0, smoothstep(0.0, 0.06, box));
     color = mix(texture2D(uMedia, uv).rgb, color, smoothstep(-0.002, 0.002, box));
 
-    color *= 1.0 - 0.4 * uDark;
     float fade = smoothstep(0.0, 0.15, gl_FragCoord.y / uHeight) * smoothstep(1.0, 0.85, gl_FragCoord.y / uHeight);
     gl_FragColor = vec4(mix(vec3(0.031), color, fade), 1.0);
   }
@@ -93,11 +92,11 @@ function Spiral({ media, hovered, onHover }) {
   const height = useThree((state) => state.size.height * state.viewport.dpr);
   const spiral = useRef(null);
   const [speed] = useState({ value: 1 });
-  const [dark] = useState(() => tiles.map(() => ({ value: 0 })));
+  const [zoom] = useState(() => tiles.map(() => ({ value: 1 })));
 
   useGSAP(() => {
     gsap.to(speed, { value: hovered === null ? 1 : 0, duration: 0.6, ease: "power2.out" });
-    dark.forEach((uniform, i) => gsap.to(uniform, { value: i === hovered ? 1 : 0, duration: 0.4, ease: "power2.out" }));
+    zoom.forEach((uniform, i) => gsap.to(uniform, { value: i === hovered ? 1.12 : 1, duration: 0.6, ease: "power2.out" }));
   }, [hovered]);
 
   useFrame((state, delta) => {
@@ -134,7 +133,7 @@ function Spiral({ media, hovered, onHover }) {
                 uMedia: { value: media[i % studies.length] },
                 uCorner: { value: cornerTexture },
                 uHeight: { value: height },
-                uDark: dark[i],
+                uZoom: zoom[i],
               }}
             />
           </mesh>
@@ -209,6 +208,22 @@ export function Works() {
           <span className="pt-0.5 md:pt-[0.1875rem]">MY WORKS</span>
         </p>
       </Wipe>
+      <h2 className="mt-8.75 hidden text-center font-helvetica text-[3rem] font-normal leading-[1.1] tracking-[-0.04em] text-white md:block 2xl:text-[3.75rem]">
+        <Wipe delay={0.05} className="relative mx-auto w-fit">
+          <span>Helping brands find their</span>
+        </Wipe>
+        <Wipe delay={0.11} className="relative mx-auto w-fit">
+          <span>voice</span>
+        </Wipe>
+      </h2>
+      <h2 className="mt-[1.03125rem] text-center font-helvetica text-[2rem] font-normal leading-[1.1] tracking-[-0.04em] text-white md:hidden">
+        <Wipe delay={0.05} className="relative mx-auto w-fit">
+          <span>Helping brands find</span>
+        </Wipe>
+        <Wipe delay={0.11} className="relative mx-auto w-fit">
+          <span>their voice</span>
+        </Wipe>
+      </h2>
       <a
         href={hovered === null || innerWidth < 768 ? undefined : studies[hovered % studies.length].href}
         className={`relative block h-svh overflow-clip ${hovered === null ? "" : "cursor-pointer"}`}
