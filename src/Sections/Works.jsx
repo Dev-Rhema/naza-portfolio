@@ -80,10 +80,12 @@ const fragmentShader = `
 
 const columnFragmentShader = `
   uniform sampler2D uMap;
+  uniform float uHeight;
   varying vec2 vUv;
 
   void main() {
-    gl_FragColor = texture2D(uMap, vUv);
+    vec4 color = texture2D(uMap, vUv);
+    gl_FragColor = vec4(color.rgb, color.a * smoothstep(0.0, 0.3, gl_FragCoord.y / uHeight));
   }
 `;
 
@@ -124,6 +126,11 @@ function Spiral({ media, hovered, onHover, badgeRef }) {
               onHover(i);
             }}
             onPointerOut={() => onHover(null)}
+            onClick={() => {
+              if (innerWidth >= 768) return;
+              history.pushState(null, "", studies[i % studies.length].href);
+              dispatchEvent(new PopStateEvent("popstate"));
+            }}
           >
             <shaderMaterial
               vertexShader={vertexShader}
@@ -149,6 +156,7 @@ function Spiral({ media, hovered, onHover, badgeRef }) {
           depthWrite={false}
           uniforms={{
             uMap: { value: columnTexture },
+            uHeight: { value: height },
           }}
         />
       </mesh>
@@ -209,7 +217,7 @@ export function Works() {
         </p>
       </Wipe>
       <a
-        href={hovered === null ? undefined : studies[hovered % studies.length].href}
+        href={hovered === null || innerWidth < 768 ? undefined : studies[hovered % studies.length].href}
         className={`relative block h-svh overflow-clip ${hovered === null ? "" : "cursor-pointer"}`}
       >
         <Canvas
@@ -219,7 +227,7 @@ export function Works() {
             <Spiral media={media} hovered={hovered} onHover={setHovered} badgeRef={badge} />
           </Suspense>
         </Canvas>
-        <svg ref={badge} viewBox="0 0 100 100" className="pointer-events-none absolute top-0 left-0 size-16 md:size-28">
+        <svg ref={badge} viewBox="0 0 100 100" className="pointer-events-none absolute top-0 left-0 hidden size-16 md:block md:size-28">
           <path id="badge" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" className="fill-none" />
           <circle cx="50" cy="50" r="50" className="fill-[#d75f3a]" />
           <text className="fill-white text-[0.625rem] font-medium">
