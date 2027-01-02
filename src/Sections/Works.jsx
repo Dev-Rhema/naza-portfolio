@@ -81,7 +81,7 @@ const columnFragmentShader = `
 
   void main() {
     vec4 color = texture2D(uMap, vUv);
-    gl_FragColor = vec4(color.rgb, color.a * smoothstep(0.0, 0.3, gl_FragCoord.y / uHeight));
+    gl_FragColor = vec4(mix(vec3(0.031), color.rgb, smoothstep(0.0, 0.3, gl_FragCoord.y / uHeight)), color.a);
   }
 `;
 
@@ -91,6 +91,7 @@ function Spiral({ media, hovered, onHover }) {
   const columnTexture = useLoader(THREE.TextureLoader, column);
   const height = useThree((state) => state.size.height * state.viewport.dpr);
   const spiral = useRef(null);
+  const meshes = useRef([]);
   const [speed] = useState({ value: 1 });
   const [zoom] = useState(() => tiles.map(() => ({ value: 1 })));
 
@@ -101,17 +102,20 @@ function Spiral({ media, hovered, onHover }) {
 
   useFrame((state, delta) => {
     spiral.current.rotation.y += delta * 0.12 * speed.value;
+    tiles.forEach(({ radius, y, rotation }, i) => {
+      meshes.current[i].position.y = y - Math.sin(spiral.current.rotation.y + rotation) * radius * 0.26;
+    });
     state.events.update();
   });
 
   return (
     <>
       <group ref={spiral}>
-        {tiles.map(({ geometry, y, rotation }, i) => (
+        {tiles.map(({ geometry, rotation }, i) => (
           <mesh
             key={i}
+            ref={(mesh) => (meshes.current[i] = mesh)}
             geometry={geometry}
-            position-y={y}
             rotation-y={rotation}
             onPointerOver={(e) => {
               e.stopPropagation();
